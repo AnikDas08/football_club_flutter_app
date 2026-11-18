@@ -254,84 +254,61 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     builder: (controller) {
                                       final profile =
                                           controller.profileEntity.value;
-                                      final name =
-                                          profile?.playerName ??
-                                          controller.playerNameController.text;
-                                      final pos =
-                                          profile?.position ??
-                                          controller.selectedPosition;
+                                      final name = profile?.playerName ?? '';
+                                      final squadName = profile?.squadName ?? '';
+                                      final ageGroup = profile?.ageGroup ?? '';
+                                      final squadLabel = squadName.isNotEmpty
+                                          ? squadName
+                                          : ageGroup;
+                                      final season = profile?.season ?? '';
 
                                       return Column(
                                         children: [
                                           CommonText(
                                             text: name.isNotEmpty
                                                 ? name
-                                                : "James Thornton",
+                                                : "Not assigned",
                                             fontSize: 20,
                                             fontWeight: FontWeight.w700,
                                             color: Colors.white,
                                           ),
                                           SizedBox(height: 4.h),
                                           CommonText(
-                                            text: "U14 Elite · $pos",
+                                            text: squadLabel.isNotEmpty
+                                                ? squadLabel
+                                                : "Not assigned",
                                             fontSize: 13,
                                             fontWeight: FontWeight.w400,
                                             color: const Color(0xFF8E9BAE),
                                           ),
+                                          if (season.isNotEmpty) ...[
+                                            SizedBox(height: 12.h),
+                                            Container(
+                                              padding: EdgeInsets.symmetric(
+                                                horizontal: 14.w,
+                                                vertical: 5.h,
+                                              ),
+                                              decoration: BoxDecoration(
+                                                color: const Color(0xFF091C4A),
+                                                borderRadius:
+                                                    BorderRadius.circular(16.r),
+                                                border: Border.all(
+                                                  color: const Color(0xFF1D4ED8)
+                                                      .withOpacity(0.4),
+                                                  width: 1,
+                                                ),
+                                              ),
+                                              child: CommonText(
+                                                text: season,
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w500,
+                                                color: const Color(0xFF2563EB),
+                                              ),
+                                            ),
+                                          ],
                                         ],
                                       );
                                     },
-                                  ),
-                                  SizedBox(height: 12.h),
-
-                                  // Badges Row
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Container(
-                                        padding: EdgeInsets.symmetric(
-                                          horizontal: 14.w,
-                                          vertical: 5.h,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: const Color(0xFFF59E0B),
-                                          borderRadius: BorderRadius.circular(
-                                            16.r,
-                                          ),
-                                        ),
-                                        child: const CommonText(
-                                          text: "Advanced",
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w600,
-                                          color: Color(0xFF0F172A),
-                                        ),
-                                      ),
-                                      SizedBox(width: 10.w),
-                                      Container(
-                                        padding: EdgeInsets.symmetric(
-                                          horizontal: 14.w,
-                                          vertical: 5.h,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: const Color(0xFF091C4A),
-                                          borderRadius: BorderRadius.circular(
-                                            16.r,
-                                          ),
-                                          border: Border.all(
-                                            color: const Color(
-                                              0xFF1D4ED8,
-                                            ).withOpacity(0.4),
-                                            width: 1,
-                                          ),
-                                        ),
-                                        child: const CommonText(
-                                          text: "Season 24/25",
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w500,
-                                          color: Color(0xFF2563EB),
-                                        ),
-                                      ),
-                                    ],
                                   ),
                                   SizedBox(height: 14.h),
 
@@ -399,17 +376,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     init: Get.put(ProfileController()),
                     builder: (controller) {
                       final profile = controller.profileEntity.value;
-                      final playerName =
-                          profile?.playerName ??
-                          controller.playerNameController.text;
-                      final dob = profile?.dob ?? controller.dobController.text;
-                      final foot =
-                          profile?.preferredFoot ?? controller.selectedFoot;
-                      final parentName =
-                          profile?.parentName ??
-                          controller.parentNameController.text;
-                      final mobile =
-                          profile?.mobile ?? controller.mobileController.text;
+                      final playerName = profile?.playerName ?? '';
+                      final dob = profile?.dob ?? '';
+                      final foot = profile?.preferredFoot ?? '';
+                      final parentName = profile?.parentName ?? '';
+                      final mobile = profile?.mobile ?? '';
                       final coachName = profile?.coachName ?? '';
 
                       return Column(
@@ -420,15 +391,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             rows: [
                               {
                                 "label": "Player Name",
-                                "value": playerName.isNotEmpty ? playerName : "Rahim Uddin",
+                                "value": playerName.isNotEmpty ? playerName : "Not assigned",
                               },
                               {
                                 "label": "Date of Birth",
-                                "value": dob.isNotEmpty ? dob : "15-05-2010",
+                                "value": dob.isNotEmpty ? dob : "Not assigned",
                               },
                               {
                                 "label": "Favourite Foot",
-                                "value": foot.isNotEmpty ? foot : "Right",
+                                "value": foot.isNotEmpty ? foot : "Not assigned",
                               },
                               {
                                 "label": "Assigned Coach",
@@ -448,13 +419,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 "label": "Name",
                                 "value": parentName.isNotEmpty
                                     ? parentName
-                                    : "Karim Uddin",
+                                    : "Not assigned",
                               },
                               {
                                 "label": "Mobile",
                                 "value": mobile.isNotEmpty
                                     ? mobile
-                                    : "+8801800000000",
+                                    : "Not assigned",
                               },
                             ],
                           ),

@@ -18,6 +18,9 @@ class ProfileEntity {
   final String city;
   final String postcode;
   final String coachName;
+  final String squadName;
+  final String ageGroup;
+  final String season;
 
   const ProfileEntity({
     required this.playerName,
@@ -39,5 +42,8 @@ class ProfileEntity {
     this.city = '',
     this.postcode = '',
     this.coachName = '',
+    this.squadName = '',
+    this.ageGroup = '',
+    this.season = '',
   });
 }

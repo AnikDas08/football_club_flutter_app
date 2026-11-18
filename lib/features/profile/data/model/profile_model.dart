@@ -24,6 +24,9 @@ class ProfileModel extends ProfileEntity {
     super.city,
     super.postcode,
     super.coachName,
+    super.squadName,
+    super.ageGroup,
+    super.season,
   });
 
   factory ProfileModel.fromJson(Map<String, dynamic> json) {
@@ -34,8 +37,8 @@ class ProfileModel extends ProfileEntity {
     String playerName = '';
     String birthDate = json['dob'] ?? '';
     String phone = json['mobile'] ?? '';
-    String pos = json['position'] ?? 'Forward';
-    String foot = json['favouriteFoot'] ?? json['preferredFoot'] ?? 'Right';
+    String pos = json['position'] ?? '';
+    String foot = json['favouriteFoot'] ?? json['preferredFoot'] ?? '';
     String img = userImage.isNotEmpty ? userImage : (json['profileImagePath'] ?? '');
 
     String blood = '';
@@ -50,6 +53,9 @@ class ProfileModel extends ProfileEntity {
     String cCity = '';
     String pCode = '';
     String coachName = _readCoachName(json['coachName'], json['coach']);
+    String squadName = '';
+    String ageGroup = '';
+    String season = _readSeason(json);
 
     final playersList = json['players'] as List<dynamic>? ?? [];
     if (playersList.isNotEmpty) {
@@ -118,7 +124,11 @@ class ProfileModel extends ProfileEntity {
         LocalStorage.playerId = pId;
       }
 
+      ageGroup = player['ageGroup']?.toString().trim() ?? '';
       final squad = player['squadId'];
+      if (squad is Map) {
+        squadName = squad['name']?.toString().trim() ?? '';
+      }
       final squadCoach = squad is Map ? squad['coachId'] : null;
       final playerCoachName = _readCoachName(
         player['coachName'],
@@ -126,6 +136,11 @@ class ProfileModel extends ProfileEntity {
       );
       if (playerCoachName.isNotEmpty) {
         coachName = playerCoachName;
+      }
+
+      final playerSeason = _readSeason(player);
+      if (playerSeason.isNotEmpty) {
+        season = playerSeason;
       }
     }
 
@@ -142,7 +157,7 @@ class ProfileModel extends ProfileEntity {
     return ProfileModel(
       playerName: playerName,
       email: userEmail.isNotEmpty ? userEmail : (json['email'] ?? ''),
-      dob: birthDate.isNotEmpty ? birthDate : (json['dob'] ?? '15-05-2010'),
+      dob: birthDate.isNotEmpty ? birthDate : (json['dob'] ?? ''),
       parentName: parentName.isNotEmpty ? parentName : (json['parentName'] ?? ''),
       mobile: phone.isNotEmpty ? phone : (json['mobile'] ?? ''),
       position: pos,
@@ -159,6 +174,9 @@ class ProfileModel extends ProfileEntity {
       city: cCity,
       postcode: pCode,
       coachName: coachName,
+      squadName: squadName,
+      ageGroup: ageGroup,
+      season: season,
     );
   }
 
@@ -183,8 +201,24 @@ class ProfileModel extends ProfileEntity {
       'city': city,
       'postcode': postcode,
       'coachName': coachName,
+      'squadName': squadName,
+      'ageGroup': ageGroup,
+      'season': season,
     };
   }
+}
+
+String _readSeason(Map<dynamic, dynamic> json) {
+  final season = json['season']?.toString().trim() ?? '';
+  if (season.isNotEmpty) return season;
+
+  final seasonName = json['seasonName']?.toString().trim() ?? '';
+  if (seasonName.isNotEmpty) return seasonName;
+
+  final currentSeason = json['currentSeason']?.toString().trim() ?? '';
+  if (currentSeason.isEmpty) return '';
+  if (currentSeason.toLowerCase().startsWith('season')) return currentSeason;
+  return 'Season $currentSeason';
 }
 
 String _readCoachName(dynamic coachName, dynamic coach) {
