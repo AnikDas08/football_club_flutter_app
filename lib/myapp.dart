@@ -27,7 +27,7 @@ class MyApp extends StatelessWidget {
             defaultTransition: Transition.fadeIn,
             transitionDuration: const Duration(milliseconds: 200),
             getPages: AppRoutes.routes,
-            initialRoute: AppRoutes.splash,
+            initialRoute: AppRoutes.home,
             home: child,
           );
         },
