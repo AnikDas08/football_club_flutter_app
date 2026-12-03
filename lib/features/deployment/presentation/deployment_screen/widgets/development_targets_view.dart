@@ -6,6 +6,7 @@ import 'package:football_club/component/text/common_text.dart';
 import 'package:football_club/config/api/api_end_point.dart';
 import 'package:football_club/features/deployment/presentation/deployment_screen/controller/deployment_controller.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class DevelopmentTargetsView extends StatelessWidget {
   const DevelopmentTargetsView({super.key});
@@ -228,14 +229,8 @@ class DevelopmentTargetsView extends StatelessWidget {
           SizedBox(height: 6.h),
 
           // Description
-          CommonText(
-            text: description,
-            fontSize: 13,
-            fontWeight: FontWeight.w400,
-            color: const Color(0xFF8E9BAE),
-            textAlign: TextAlign.start,
-            maxLines: 2,
-          ),
+          if (description.trim().isNotEmpty)
+            _ExpandableTargetDescription(description: description),
           SizedBox(height: 12.h),
 
           // Coach Avatar & Name
@@ -376,6 +371,81 @@ class DevelopmentTargetsView extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _ExpandableTargetDescription extends StatefulWidget {
+  const _ExpandableTargetDescription({required this.description});
+
+  final String description;
+
+  @override
+  State<_ExpandableTargetDescription> createState() =>
+      _ExpandableTargetDescriptionState();
+}
+
+class _ExpandableTargetDescriptionState
+    extends State<_ExpandableTargetDescription> {
+  bool _isExpanded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final textStyle = GoogleFonts.inter(
+      fontSize: 13.sp,
+      fontWeight: FontWeight.w400,
+      color: const Color(0xFF8E9BAE),
+      height: 1.4,
+    );
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final textPainter = TextPainter(
+          text: TextSpan(text: widget.description, style: textStyle),
+          maxLines: 2,
+          textDirection: TextDirection.ltr,
+          textScaler: MediaQuery.textScalerOf(context),
+        )..layout(maxWidth: constraints.maxWidth);
+
+        final hasOverflow = textPainter.didExceedMaxLines;
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            AnimatedSize(
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.easeInOut,
+              alignment: Alignment.topLeft,
+              child: Text(
+                widget.description,
+                style: textStyle,
+                textAlign: TextAlign.start,
+                maxLines: _isExpanded ? null : 2,
+                overflow:
+                    _isExpanded ? TextOverflow.visible : TextOverflow.ellipsis,
+              ),
+            ),
+            if (hasOverflow)
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  setState(() {
+                    _isExpanded = !_isExpanded;
+                  });
+                },
+                child: Padding(
+                  padding: EdgeInsets.only(top: 4.h),
+                  child: CommonText(
+                    text: _isExpanded ? 'See less' : 'See more',
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF2563EB),
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 }
